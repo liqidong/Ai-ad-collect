@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-01",
+  "title": "双人头像怎样验收倾听反应？Claude 本地复核怎样定规则？",
+  "edition_label": "算法研究日报 · 12 月 1 日（上海）",
+  "summary": "接续上一期的证据边界：本期拆开双人脸部驱动的口型、反应和播放延迟，并记录 Claude Code 刚发布的本地复核规则入口。",
+  "notice": "公开来源研究草稿。未下载权重、运行模型或执行客户端复核；区分作者测量、会议日程、正式版本和工程建议。",
+  "verified_at": "2026-12-01T00:00:30.703Z",
+  "items": [
+    {
+      "id": "steer-dyadic-motion-control",
+      "category": "数字人 / 几何",
+      "title": "STEER：把倾听反应与口型分开验收",
+      "finding": "作者仓库提供准备好的双人信号样例和带哈希的 prior 下载说明；论文实时报约 290 ms，但公开低粒度推理开关不支持显式控制。",
+      "relevance": "把对方响应、目标口型与实时播放分别验收，不必先替换现有人物渲染。",
+      "action": "固定目标音频，仅开关一次对方提示，先比较 61 维轨迹，再测实际播放。",
+      "caveat": "未验证权重下载或实时 Gaussian 整链；仓库非商用；演讲非首发。",
+      "recency_label": "本日会议报告；公开推理实现复核",
+      "source_date": "论文 2026-07-26；报告 2026-12-01 15:33（UTC+8）；权重说明首发日期未确认。",
+      "sources": [
+        {
+          "title": "STEER 论文正文及补充材料",
+          "url": "https://arxiv.org/html/2607.23840"
+        },
+        {
+          "title": "作者推理仓库与权重说明",
+          "url": "https://github.com/Kartik-Teotia/STEER"
+        },
+        {
+          "title": "SIGGRAPH Asia 报告日程",
+          "url": "https://sa2026.conference-schedule.org/presentation/?id=papers_1811&sess=sess125"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-01/steer-dyadic-motion-control.md"
+    },
+    {
+      "id": "claude-local-review-rules",
+      "category": "大模型前沿用法",
+      "title": "Claude Code v2.1.333：本地复核也读取默认分支 REVIEW.md",
+      "finding": "正式版新增本地 `/code-review` 对默认分支根目录 `REVIEW.md` 的支持，把实现指令和复核重点分开。",
+      "relevance": "可给独立复核一份短且版本化的规则，无需自建编排。",
+      "action": "临时仓库准备同一类正负例，只运行本地只读复核并核对是否找到真实缺口。",
+      "caveat": "未实测，不取代 CI；普通本地复核别与云端 ultra 或托管评审混为一谈。",
+      "recency_label": "正式版新增，未独立运行",
+      "source_date": "v2.1.333：2026-11-30 22:30 UTC（上海 12 月 1 日 06:30）。",
+      "sources": [
+        {
+          "title": "Claude Code v2.1.333 发行说明",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.333"
+        },
+        {
+          "title": "v2.1.332 对照版本",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.332"
+        },
+        {
+          "title": "本地命令参考",
+          "url": "https://code.claude.com/docs/en/commands"
+        },
+        {
+          "title": "托管 Code Review 文档",
+          "url": "https://code.claude.com/docs/en/code-review"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-01/claude-local-review-rules.md"
+    }
+  ],
+  "coverage_checks": [
+    {
+      "category": "知识库 / RAG",
+      "finding": "本轮未核实值得接续上一期的可靠新增。",
+      "sources": []
+    },
+    {
+      "category": "智能体 / 应用",
+      "finding": "本期收录的独立复核机制归到大模型前沿用法；不另重复同一发行。",
+      "sources": []
+    },
+    {
+      "category": "采集 / 工具",
+      "finding": "此轮未核实新采集工具；STEER 的输入格式不是采集工具发布。",
+      "sources": []
+    }
+  ]
+}
