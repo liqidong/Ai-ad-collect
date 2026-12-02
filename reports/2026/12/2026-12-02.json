@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-02",
+  "title": "高斯头像如何随表情变外观？离线切块如何锁定 tokenizer？",
+  "edition_label": "算法研究日报 · 12 月 2 日（上海）",
+  "summary": "本期聚焦两个可独立检验的模块：高斯头部的表情外观与几何驱动，以及知识库离线切块的依赖与长度约束。",
+  "notice": "公开来源研究草稿。论文指标为作者实验；Docling 行为来自发行与上游实现说明，均未独立运行。",
+  "verified_at": "2026-12-02T00:00:19.763Z",
+  "items": [
+    {
+      "id": "gaublend-dynamic-appearance",
+      "category": "数字人 / 几何",
+      "title": "GauBlend：让高斯头像的外观随表情变化",
+      "finding": "用 FLAME 表情混合颜色与透明度；相对 FlexAvatar，自驱重建和跨身份相似度更高，但跨身份表情／姿态误差也更高。",
+      "relevance": "把头部外观细节和动作跟随分开验收。",
+      "action": "先看表 4 外观消融；等正式代码权重再做固定几何的最小对比。",
+      "caveat": "RTX 3090 的 114.47 FPS 只计动画；官方仓库未核实可运行包。",
+      "recency_label": "近期论文，未核实可运行发布",
+      "source_date": "arXiv v1 2026-11-28；仓库发布状态核查 2026-12-02（上海）。",
+      "sources": [
+        {
+          "title": "论文正文和附录",
+          "url": "https://arxiv.org/html/2611.38753v1"
+        },
+        {
+          "title": "作者项目页",
+          "url": "https://shaelynz.github.io/gaublend_project/"
+        },
+        {
+          "title": "作者仓库",
+          "url": "https://github.com/ShaelynZ/gaublend"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-02/gaublend-dynamic-appearance.md"
+    },
+    {
+      "id": "docling-core-offline-tokenizer",
+      "category": "知识库 / RAG",
+      "title": "Docling Core v2.109.0：离线切块要同时固定 tokenizer 和 token 上限",
+      "finding": "正式版支持预置切块 tokenizer，自动预算给特殊 token 留位；本地资产缺失仍会尝试访问 Hub。",
+      "relevance": "构建离线服务时可检查 tokenizer 产物，且切块长度能和向量端契约对齐。",
+      "action": "固定 tokenizer；在断网下测正常与缺失两种情况，比较升级前后的临界块。",
+      "caveat": "这是 core 版本，不代表所有服务镜像默认已包含 tokenizer；本轮未本地运行。",
+      "recency_label": "发行新增和修复",
+      "source_date": "2026-12-01 13:11 UTC（上海 21:11）。",
+      "sources": [
+        {
+          "title": "正式发行 v2.109.0",
+          "url": "https://github.com/docling-project/docling-core/releases/tag/v2.109.0"
+        },
+        {
+          "title": "本地 tokenizer 实现与测试",
+          "url": "https://github.com/docling-project/docling-core/pull/1089"
+        },
+        {
+          "title": "特殊 token 预算修复",
+          "url": "https://github.com/docling-project/docling-core/pull/1084"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-02/docling-core-offline-tokenizer.md"
+    }
+  ],
+  "coverage_checks": [
+    {
+      "category": "大模型前沿用法",
+      "finding": "本轮未核实比上一期已有本地复核条目更成熟、值得单独报道的新能力；不重复 v2.1.333。",
+      "sources": []
+    },
+    {
+      "category": "智能体 / 应用",
+      "finding": "本期没有达到收录标准的可复核进展。",
+      "sources": []
+    },
+    {
+      "category": "采集 / 工具",
+      "finding": "本期未核实可收录新增。",
+      "sources": []
+    }
+  ]
+}
