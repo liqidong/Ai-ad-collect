@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-03",
+  "title": "同一段表演如何换机位？工具检查失败如何真正阻断？",
+  "edition_label": "算法研究日报 · 12 月 3 日（上海）",
+  "summary": "本期分别检查视频生成的人体相对相机条件，以及 Codex 同步检查失败时的执行边界。",
+  "notice": "公开来源研究草稿。论文指标为作者报告，软件能力来自正式发行与合并实现，没有独立运行。",
+  "verified_at": "2026-12-03T00:00:19.493Z",
+  "items": [
+    {
+      "category": "数字人 / 几何",
+      "finding": "同一人体以源、目标镜头成对渲染，在匹配消融中联合通过率 81.03% 对 44.83%。",
+      "relevance": "用人体相对几何约束同一段表演的改机位，避免把转身误判成转镜头。",
+      "action": "在同步留出视角分别验收机位、人体方向、身份、口型和手物互动。",
+      "caveat": "论文及演示，未核实下载。7.57 FPS 仅计 RTX 6000 Ada 去噪，不是直播。",
+      "recency_label": "近期论文，尚无验证可运行发布",
+      "source_date": "2026-11-30 18:00 UTC，上海 12 月 1 日。",
+      "id": "anchorman",
+      "title": "AnchorMan：让视频按人物坐标换机位，而不是让人物转身",
+      "sources": [
+        {
+          "title": "论文正文与附录",
+          "url": "https://arxiv.org/html/2611.41760v1"
+        },
+        {
+          "title": "日期与发布计划",
+          "url": "https://arxiv.org/abs/2611.41760"
+        },
+        {
+          "title": "作者项目页",
+          "url": "https://kytttt.github.io/AnchorMan/"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-03/anchorman.md"
+    },
+    {
+      "category": "大模型前沿用法",
+      "finding": "同步前置 hook 可设失败即阻断；后置阻断不撤销工具已经发生的副作用。",
+      "relevance": "可把实验资产与清单检查变成实际门槛，不依赖模型自行执行提示。",
+      "action": "在无害样例比较检查通过、检查故障后的工具执行痕迹。",
+      "caveat": "仅在受支持的事件和 handler 路径有效；未实测客户端，不替代权限控制。",
+      "recency_label": "正式发行能力",
+      "source_date": "2026-12-02 02:16 UTC；相关 PR 于 11 月 20 日合并。",
+      "id": "codex-hook-fail-closed",
+      "title": "Codex 0.173.0：必需的检查没跑成，也能阻止工具继续",
+      "sources": [
+        {
+          "title": "正式发行 0.173.0",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.173.0"
+        },
+        {
+          "title": "合并实现与测试 #62831",
+          "url": "https://github.com/openai/codex/pull/62831"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-03/codex-hook-fail-closed.md"
+    }
+  ],
+  "coverage_checks": [
+    {
+      "category": "知识库 / RAG",
+      "finding": "本轮未核实值得单独收录的新变化。",
+      "sources": []
+    },
+    {
+      "category": "智能体 / 应用",
+      "finding": "未单列其他条目；可核查的工具边界见 Codex 正式版。",
+      "sources": []
+    },
+    {
+      "category": "采集 / 工具",
+      "finding": "本轮未核实可收录的新变化。",
+      "sources": []
+    }
+  ]
+}
