@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-04",
+  "title": "遮挡下何时能更新高斯？Mac 文档解码提速会改结果吗？",
+  "edition_label": "算法研究日报 · 12 月 4 日（上海）",
+  "summary": "本期两条：用可见性限制高斯地图编辑；用分组回归验证 Docling 新默认模型和 MLX 解码。",
+  "notice": "公开来源研究草稿。数字为作者报告，未独立复现。本轮大模型前沿用法、智能体应用与采集工具暂无符合收录门槛的新增。",
+  "verified_at": "2026-12-03T23:57:45.251Z",
+  "items": [
+    {
+      "id": "persistgs",
+      "title": "PersistGS：看到变化，不等于可以删掉旧表面",
+      "category": "数字人 / 几何",
+      "finding": "用新旧深度先保护被遮挡的旧表面，再局部更新高斯地图。",
+      "relevance": "把检测到变化与能否安全编辑分开，适用于重复扫描的三维场景。",
+      "action": "先用已配准 RGB-D 的短时和静止遮挡反例，校验待审移除的深度证据。",
+      "caveat": "仅论文和项目页；给定位姿，0.61 FPS 是作者报告的在线更新速度，不是 SLAM。",
+      "recency_label": "近期论文，代码与数据待发布",
+      "source_date": "2026-12-01，arXiv v1",
+      "sources": [
+        {
+          "title": "论文正文、式 (13) 与实验",
+          "url": "https://arxiv.org/html/2612.01364v1"
+        },
+        {
+          "title": "v1 日期",
+          "url": "https://arxiv.org/abs/2612.01364"
+        },
+        {
+          "title": "作者仓库发布计划",
+          "url": "https://github.com/guofan98/PersistGS#release-plan"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-04/persistgs.md"
+    },
+    {
+      "id": "docling-mlx-mtp",
+      "title": "Docling 2.156.0：Mac 文档解码提速，但默认结果可能变",
+      "category": "知识库 / RAG",
+      "finding": "默认 VLM 改成新版 500M；作者 MLX 解码快约 1.37×，但部分文档 Markdown 改变。",
+      "relevance": "PDF 入库要验证结构和引用，不只比较速度或纯文本。",
+      "action": "固定老预设、v2 关 MTP、v2 开 MTP 三组，对比结构和整条链路耗时。",
+      "caveat": "作者仅在 12 页、单页 batch 1 对照；没有独立设备跑分。",
+      "recency_label": "正式版本，预设及后端条件见详解",
+      "source_date": "2026-12-02，Docling 2.156.0",
+      "sources": [
+        {
+          "title": "2.156.0 正式发行",
+          "url": "https://github.com/docling-project/docling/releases/tag/v2.156.0"
+        },
+        {
+          "title": "作者解码对照与差异样例",
+          "url": "https://github.com/docling-project/docling/pull/5695"
+        },
+        {
+          "title": "默认预设与兼容性变更",
+          "url": "https://github.com/docling-project/docling/pull/5693"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-04/docling-mlx-mtp.md"
+    }
+  ]
+}
