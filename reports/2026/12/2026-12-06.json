@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-06",
+  "title": "固定头部网格后，哪些 UV 颜色该保留？",
+  "edition_label": "算法研究日报 · 12 月 6 日（上海）",
+  "summary": "NERVFace 把人像可见颜色投影到固定拓扑的 UV 再补全。对静态头部资产，先验证颜色投影与缺口补全，比直接替换整条建模管线更容易归因。",
+  "notice": "公开来源研究草稿，未独立复现。上一期讨论跨机位视频互动和 Codex Cloud，本期转向静态头部 Mesh 的贴图证据。知识库 / RAG、智能体 / 应用、采集 / 工具及大模型前沿用法暂无达到收录门槛的新增。",
+  "verified_at": "2026-12-05T23:56:50.053Z",
+  "items": [
+    {
+      "id": "nervface",
+      "category": "数字人 / 几何",
+      "title": "NERVFace：先投影观察到的颜色，再补全 UV 纹理",
+      "finding": "论文表 2 的真实扫描渲染对照中，完整模型 26.49 dB／LPIPS 0.149；去掉颜色投影后 23.91 dB／0.233。适配器另有增益，先别把两者混成一个改动。",
+      "relevance": "能单独验收固定 Mesh 的贴图环节，不把 RGB 改善误判为几何改善。",
+      "action": "固定几何、UV 与相机，对照锁定可信投影只补缺口与全图生成，用留出的侧视图检查耳鼻眼唇。",
+      "caveat": "真实扫描对照是渲染输入与带光照辅助 LoRA，不是单张自然照片的全头精度；项目代码与权重未核实。",
+      "recency_label": "近期论文 · 方法可借鉴，代码／权重未核实",
+      "source_date": "2026-11-28（arXiv v1 标注）",
+      "sources": [
+        {
+          "title": "arXiv v1：方法、实验与附录",
+          "url": "https://arxiv.org/html/2611.38891v1"
+        },
+        {
+          "title": "论文所列作者项目入口",
+          "url": "https://hacetate.github.io/NERVFace/"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-06/nervface.md"
+    }
+  ]
+}
