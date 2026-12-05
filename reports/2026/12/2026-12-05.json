@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-05",
+  "title": "同一表演换机位如何保住互动？Codex 终端怎样重开云会话？",
+  "edition_label": "算法研究日报 · 12 月 5 日（上海）",
+  "summary": "两条：Rover 用互动数据和几何约束重拍人—物视频；Codex 0.174.0 新增交互式 Cloud CLI 入口，需独立验收执行环境。",
+  "notice": "公开来源研究草稿，未独立复现。相对上一期，本期从场景变更和文档解码转向视频互动与 Cloud 工作流。知识库 / RAG、采集 / 工具暂无达到收录门槛的新增。",
+  "verified_at": "2026-12-05T00:03:27.964Z",
+  "items": [
+    {
+      "id": "rover",
+      "title": "Rover：同一段表演换机位，手和道具还能对得上吗？",
+      "category": "数字人 / 几何",
+      "finding": "将跨视角几何投影与原视频结合，以互动训练数据改善手与道具关系。",
+      "relevance": "可把同一表演的新机位验收从身体姿态推进到接触起止和道具状态。",
+      "action": "固定机位、时间和 RGB，先做双深度重投影对照，用同步侧机核验。",
+      "caveat": "71.6% 是盲选偏好；默认 14B BF16 未验证 24 GiB 单卡。",
+      "recency_label": "近期论文，推理源码公开；权重入口已列",
+      "source_date": "2026-12-02 UTC 论文 v1；官方 README 标注 2026-12 发布推理与权重",
+      "sources": [
+        {
+          "title": "论文全文 v1",
+          "url": "https://arxiv.org/html/2612.04354v1"
+        },
+        {
+          "title": "官方推理说明（固定提交）",
+          "url": "https://github.com/nv-tlabs/Rover/blob/b7df66f7d491d010359306e7db54bf8c74c8752a/README.md"
+        },
+        {
+          "title": "输入校验与投影",
+          "url": "https://github.com/nv-tlabs/Rover/blob/b7df66f7d491d010359306e7db54bf8c74c8752a/rover/inputs.py"
+        },
+        {
+          "title": "设备加载",
+          "url": "https://github.com/nv-tlabs/Rover/blob/b7df66f7d491d010359306e7db54bf8c74c8752a/rover/pipelines/rover.py"
+        },
+        {
+          "title": "作者链接的权重页",
+          "url": "https://huggingface.co/chaoyue7/Rover"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-05/rover.md"
+    },
+    {
+      "id": "codex-cloud-tui",
+      "title": "Codex 0.174.0：从终端交互式打开 Cloud 会话",
+      "category": "大模型前沿用法",
+      "finding": "CLI 新增交互式启动及重开 Cloud Chat，并可显式选择新会话环境。",
+      "relevance": "终端可继续操作云任务，但输出由实际运行环境决定，不是本机 GPU 证明。",
+      "action": "用脱敏测试项目验证环境标记及重开；另验子任务冷恢复模型和强度。",
+      "caveat": "核对的是正式版和源码；冷恢复顺序非此次新增，未实测账号或客户端。",
+      "recency_label": "正式 CLI 版本，账户环境需核实",
+      "source_date": "2026-12-04，Codex 0.174.0 正式版",
+      "sources": [
+        {
+          "title": "0.174.0 正式发布",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.174.0"
+        },
+        {
+          "title": "交互式 Cloud 入口 PR",
+          "url": "https://github.com/openai/codex/pull/65063"
+        },
+        {
+          "title": "环境记忆 PR",
+          "url": "https://github.com/openai/codex/pull/65033"
+        },
+        {
+          "title": "0.174.0 V2 冷恢复",
+          "url": "https://github.com/openai/codex/blob/rust-v0.174.0/codex-rs/core/src/agent/control/spawn.rs#L292-L405"
+        },
+        {
+          "title": "0.173.0 对照源码",
+          "url": "https://github.com/openai/codex/blob/rust-v0.173.0/codex-rs/core/src/agent/control/spawn.rs#L288-L398"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-05/codex-cloud-tui.md"
+    }
+  ]
+}
