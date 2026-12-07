@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-07",
+  "title": "Claude 的检查 Skill 跑到一半，能否转后台？",
+  "edition_label": "算法研究日报 · 12 月 7 日（上海）",
+  "summary": "Claude Code 2.1.337 增加了运行中 Skill 的后台入口。独立只读检查可尝试并行；依赖检查结果的门禁仍应等待可验证的产物。",
+  "notice": "公开来源研究草稿，未实测。上一期讨论固定网格的纹理投影，本期转向 Skill 的执行方式。数字人 / 几何、知识库 / RAG、采集 / 工具暂无达到收录门槛的新增；旧论文修订未核实有实质能力变化。",
+  "verified_at": "2026-12-06T23:59:54.297Z",
+  "items": [
+    {
+      "id": "claude-skill-background",
+      "category": "大模型前沿用法",
+      "title": "Claude Code 2.1.337：执行中的 Skill 可切到后台",
+      "finding": "v2.1.337 为 Desktop、cloud、Remote Control 增加运行中的 Skill 转后台操作。并非首次支持声明式 fork Skill。",
+      "relevance": "耗时只读检查与当前对话可并行；必须依赖结果的阶段不该改成无条件并发。",
+      "action": "用同一个只读 Skill 比较前台和后台，检查结果是否回到原会话以及工作树是否未改变。",
+      "caveat": "第三方提供商不在该入口覆盖范围；后台 fork 的编辑不在主会话 `/rewind` 保证内；未实测。",
+      "recency_label": "已发布 · 适用表面有限",
+      "source_date": "2026-12-04（GitHub release UTC）",
+      "sources": [
+        {
+          "title": "Anthropic 官方 v2.1.337 发布说明",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.337"
+        },
+        {
+          "title": "Claude Code Skill 文档",
+          "url": "https://code.claude.com/docs/en/skills#run-skills-in-a-subagent"
+        },
+        {
+          "title": "Remote Control 的运行位置与前提",
+          "url": "https://code.claude.com/docs/en/remote-control"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-07/claude-skill-background.md"
+    }
+  ]
+}
