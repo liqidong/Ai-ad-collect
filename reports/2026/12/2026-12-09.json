@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-09",
+  "title": "实时语音驱动 FLAME：340 毫秒出首帧，口型有哪些取舍？",
+  "edition_label": "算法研究日报 · 12 月 9 日（上海）",
+  "summary": "EVATalk-RT 用较短的音频前瞻生成 FLAME 表情、下颌和头姿。首帧参数约 0.34 秒，整段音频下的 520 FPS 不是渲染帧率。无真实动作前缀时，两项口型指标没有同时领先；代码仍待发布。",
+  "notice": "公开来源研究草稿。上一期关注高斯头像的轮廓验收，本期关注语音驱动参数。知识库 / RAG、智能体 / 应用、采集 / 工具、大模型前沿用法未核实达到本期收录门槛的新增。",
+  "verified_at": "2026-12-08T23:57:03.863Z",
+  "items": [
+    {
+      "id": "evatalk-rt-flame",
+      "category": "数字人 / 几何",
+      "title": "EVATalk-RT：0.34 秒出首帧面部参数，代价是什么？",
+      "finding": "RT 在 RTX 5000 Ada 上需 320 ms 音频加 16.2 ms 首帧计算。TFHP 无动作前缀时，唇部顶点误差略低于 ARTalk，唇读特征距离反而更差。",
+      "relevance": "为已有的表情驱动式三维角色提供一条可跟踪的音频→动作方案，也提供可拆分的延迟计量口径。",
+      "action": "等代码和权重开放，先验 FLAME 基底和下颌约定，再用同音频、固定头姿在同一角色上做无前缀 A/B。",
+      "caveat": "520 FPS 仅为参数生成吞吐；未核实可运行权重、中文表现、终端性能和端到端直播时延。不是摄像头画面换嘴方案。",
+      "recency_label": "新论文 · 演示公开 · 代码未发布",
+      "source_date": "2026-12-07（arXiv v1）；代码与权重发布日期未核实",
+      "sources": [
+        {
+          "title": "EVATalk v1 正文、表 1–6、附录 D",
+          "url": "https://arxiv.org/html/2612.11716v1"
+        },
+        {
+          "title": "作者项目页（含演示）",
+          "url": "https://anantarb.github.io/EVATalk/"
+        },
+        {
+          "title": "作者 GitHub（代码发布状态）",
+          "url": "https://github.com/anantarb/EVATalk"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-09/evatalk-rt-flame.md"
+    }
+  ]
+}
