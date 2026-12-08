@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-08",
+  "title": "高斯头像的 RGB 分数升了，为什么轮廓反而更差？",
+  "edition_label": "算法研究日报 · 12 月 8 日（上海）",
+  "summary": "SRE-Avatar 的前景并集评分能看到超出真值的高斯，但颜色分数仍可能在轮廓变差时上升。配套看 IoU、漏失和溢出，比直接换重建模型更容易验证。",
+  "notice": "公开来源研究草稿。上一期是 Claude Skill 后台执行；本期新增数字人验收方法。知识库 / RAG、智能体 / 应用、采集 / 工具、大模型前沿用法未核实达到门槛的新增。",
+  "verified_at": "2026-12-08T00:05:19.917Z",
+  "items": [
+    {
+      "id": "sre-avatar-foreground",
+      "category": "数字人 / 几何",
+      "title": "SRE-Avatar：前景并集评分不能替代轮廓验收",
+      "finding": "预测和真值前景取并集可纳入漏失和溢出；独立合成反例中 PSNR 13.98→14.88 dB，IoU 却从 1 降到 0.80。",
+      "relevance": "适合高斯头部与 Mesh 导出在相同视角下比较，可识别发丝裁切和耳缘外溢。",
+      "action": "固定相机、姿态与帧。按视角一起记录并集 RGB、IoU、漏失及溢出，加入既知坏轮廓验证。",
+      "caveat": "公开仓库提供 Windows/CUDA Viewer 与示例资源链接，未核实全训练和授权。论文 4090 的 31.8 FPS 只计驱动变形与渲染。",
+      "recency_label": "新论文 · 可借鉴评估 · 演示公开",
+      "source_date": "2026-12-04（期刊）；Viewer 首次公开日期未核实",
+      "sources": [
+        {
+          "title": "SRE-Avatar 论文（§3–7、表 12–14）",
+          "url": "https://www.mdpi.com/2076-3417/16/23/12073"
+        },
+        {
+          "title": "作者项目页",
+          "url": "https://xrlabku.webflow.io/papers/sreavatar"
+        },
+        {
+          "title": "作者 Windows/CUDA Viewer 仓库",
+          "url": "https://github.com/XRLab-KU/SREAvatar"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-08/sre-avatar-foreground.md"
+    }
+  ]
+}
