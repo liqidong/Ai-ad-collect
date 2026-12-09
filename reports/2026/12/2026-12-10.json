@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-10",
+  "title": "Codex Cloud 可以脚本化了：哪些审查适合用 `exec --cloud`？",
+  "edition_label": "算法研究日报 · 12 月 10 日（上海）",
+  "summary": "Codex CLI 0.175.0 新增非交互 Cloud exec，把独立云端审查接进脚本。Cloud 恢复不会重选模型，也没有推理强度覆盖；退出状态、JSONL、报告结构和证据仍需分别验收。",
+  "notice": "公开来源研究草稿。上一期是 EVATalk-RT，本期聚焦非交互 Cloud 审查；数字人 / 几何、知识库 / RAG、智能体 / 应用、采集 / 工具未核实达到本期收录门槛的新增。",
+  "verified_at": "2026-12-09T23:58:06.632Z",
+  "items": [
+    {
+      "id": "codex-cloud-exec",
+      "category": "大模型前沿用法",
+      "title": "Codex CLI 0.175.0：云端审查可脚本化，但恢复不会重选模型",
+      "finding": "0.175.0 支持脚本提交 Cloud 任务、流式 JSONL 和 Cloud UUID 恢复；旧 cloud/apply 命令移除。",
+      "relevance": "可降低把一次独立审查接进研究流水线的手工成本；不替代要求精确 worker 模型与 effort 的原生委派。",
+      "action": "先做一次只读审查：指定保存的环境，核对线程 ID 和最终报告，再决定是否接入。",
+      "caveat": "Cloud 新建与恢复的模型选择不同，未验证账号可用性或实际扣量，JSONL 不等于报告结构或质量通过。",
+      "recency_label": "稳定版新功能 · 需登录及环境权限 · 未实跑",
+      "source_date": "2026-12-09（CLI 0.175.0 发布，UTC）",
+      "sources": [
+        {
+          "title": "Codex CLI 0.175.0 官方发布说明",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.175.0"
+        },
+        {
+          "title": "新增非交互 Cloud exec（PR #65586）",
+          "url": "https://github.com/openai/codex/pull/65586"
+        },
+        {
+          "title": "固定版本：Cloud/Remote 参数校验和提交实现",
+          "url": "https://github.com/openai/codex/blob/rust-v0.175.0/codex-rs/exec/src/remote.rs"
+        },
+        {
+          "title": "固定版本：执行完成与审批状态处理",
+          "url": "https://github.com/openai/codex/blob/rust-v0.175.0/codex-rs/exec/src/lib.rs#L1560-L1634"
+        },
+        {
+          "title": "移除旧命令（PR #65173）",
+          "url": "https://github.com/openai/codex/pull/65173"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-10/codex-cloud-exec.md"
+    }
+  ]
+}
