@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-12",
+  "title": "全身高斯如何避免关节拉伸？Codex 怎样区分派工与完成？",
+  "edition_label": "算法研究日报 · 12 月 12 日（上海）",
+  "summary": "PUG 把骨骼形变变成高斯形状先验，但直接协方差传输在部分指标仍有优势。Codex CLI 0.176.0 增加本地子代理创建收据，不能把它当成任务验收。",
+  "notice": "公开来源研究草稿。上期 EMMA 聚焦已有头像的局部编辑，本期 PUG 是全身驱动中的形状建模；Codex 条目是本地 0.176.0 相对上期 Cloud 0.175.0 的不同接口。其他栏目未核实达到门槛的新增。",
+  "verified_at": "2026-12-12T00:05:32.016Z",
+  "items": [
+    {
+      "id": "pug-anisotropy",
+      "category": "数字人 / 几何",
+      "title": "PUG：让全身高斯的形状随骨骼转动，而不是靠漂移补图",
+      "finding": "用蒙皮旋转的分解约束各向异性，同时保留学习残差。表 4 对照直接协方差传输，极端错轴减少但 LPIPS 微输。",
+      "relevance": "适合排查已绑定全身高斯的肩、肘、手在大动作时是否靠非几何形变补画面。",
+      "action": "固定现有绑定与数据，比较直接传输、分解先验及其残差；区域看几何和外观，不用全身平均掩盖失败。",
+      "caveat": "官方仓库仅展示，训练和推理代码待发布；无口型、4090 或 Mac 实测。",
+      "recency_label": "新论文 · 正文已读 · 代码待发布",
+      "source_date": "2026-12-09（arXiv v1）",
+      "sources": [
+        {
+          "title": "论文 v1 与提交日期",
+          "url": "https://arxiv.org/abs/2612.14184v1"
+        },
+        {
+          "title": "正文方法",
+          "url": "https://arxiv.org/html/2612.14184v1#:~:text=Method"
+        },
+        {
+          "title": "实验、消融及非几何各向异性诊断",
+          "url": "https://arxiv.org/html/2612.14184v1#:~:text=Experiments"
+        },
+        {
+          "title": "作者代码状态与演示",
+          "url": "https://github.com/ZhaoxinShi-beep/PUG#news--release-roadmap"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-12/pug-anisotropy.md"
+    },
+    {
+      "id": "codex-spawn-receipt",
+      "category": "大模型前沿用法",
+      "title": "Codex CLI 0.176.0：子代理创建有日志，但不代表工作完成",
+      "finding": "本地 JSONL 同时报告子代理创建和可选消息阶段；spawn 的 completed 只代表创建收据。",
+      "relevance": "能为原生多代理工程记录独立子线程，又不让结构化日志绕过验收。",
+      "action": "记父子 ID、请求路由、差异版本与独立测试；无实际模型档位证据时记未知。",
+      "caveat": "只核对本地正式版源码；不代表 Cloud 相同或账户具有路由权限。",
+      "recency_label": "正式版 · 本地 CLI · 源码核查",
+      "source_date": "2026-12-10（官方 0.176.0）",
+      "sources": [
+        {
+          "title": "官方 0.176.0 发布说明",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.176.0"
+        },
+        {
+          "title": "标签源码：本地产生 JSONL 事件",
+          "url": "https://github.com/openai/codex/blob/rust-v0.176.0/codex-rs/exec/src/event_processor_with_jsonl_output.rs"
+        },
+        {
+          "title": "创建事件实现及测试",
+          "url": "https://github.com/openai/codex/pull/66223"
+        },
+        {
+          "title": "消息 phase 改动",
+          "url": "https://github.com/openai/codex/pull/65606"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-12/codex-spawn-receipt.md"
+    }
+  ]
+}
