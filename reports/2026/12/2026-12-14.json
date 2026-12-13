@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-14",
+  "title": "合成视角如何补盲区？Codex 压缩后的纠偏如何验证？",
+  "edition_label": "算法研究日报 · 12 月 14 日（上海）",
+  "summary": "两条进展：动态高斯对实拍和生成监督使用不同可见度；Codex CLI 修复自动压缩期间排队纠偏的送达。",
+  "notice": "公开来源研究草稿。高斯条目为近期论文细读，不当成当天代码发布；上一期是 Responses API 持续推理，本期是 Codex CLI 的状态交付。知识库与采集未选入可信新增。",
+  "verified_at": "2026-12-13T23:58:48.782Z",
+  "items": [
+    {
+      "id": "truth-from-dreams",
+      "category": "数字人 / 几何",
+      "title": "Truth from Dreams：如何让生成视角补盲区，而不是改坏真实画面",
+      "finding": "用逐视角生成、深度与共视筛选补点，再用按来源区分的不透明度训练；DyCheck 并非所有指标变好。",
+      "relevance": "可借鉴到生成视频补三维训练视角；未验证数字人身份或新动作驱动。",
+      "action": "固定样本与骨干，对比纯实拍、直接混训和受限混训，用真实留出机位拆开评价。",
+      "caveat": "论文作者实测；未核实代码权重、许可或 4090 性能。",
+      "recency_label": "近期论文细读 · 仅论文已核实",
+      "source_date": "2026-12-08（arXiv v1）",
+      "sources": [
+        {
+          "title": "arXiv：提交记录",
+          "url": "https://arxiv.org/abs/2612.12859"
+        },
+        {
+          "title": "论文正文与补充材料",
+          "url": "https://arxiv.org/html/2612.12859v1"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-14/truth-from-dreams.md"
+    },
+    {
+      "id": "codex-steer-after-compaction",
+      "category": "大模型前沿用法",
+      "title": "Codex CLI：上下文压缩后，临时纠偏应随第一条请求送达",
+      "finding": "0.177.0 修复压缩时排队纠偏可能未进入接下来首个请求；0.177.3 另有默认模型与供应商选项差异。",
+      "relevance": "长任务运行中补充约束时，送达与遵从要独立验证。",
+      "action": "固定模型与供应商，做只读压缩前后回归，核对后续产物。",
+      "caveat": "官方发行与回归测试证据，不代表所有客户端或供应商已独立实测。",
+      "recency_label": "已发布 CLI · 供应商能力分开",
+      "source_date": "2026-12-11（官方 CLI 发行）",
+      "sources": [
+        {
+          "title": "Codex CLI 0.177.0 官方发行",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.0"
+        },
+        {
+          "title": "PR #66531：压缩期间的用户指令",
+          "url": "https://github.com/openai/codex/pull/66531"
+        },
+        {
+          "title": "Codex CLI 0.177.3 官方发行",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.177.3"
+        },
+        {
+          "title": "PR #67276：Astra 与供应商差异",
+          "url": "https://github.com/openai/codex/pull/67276"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-14/codex-steer-after-compaction.md"
+    }
+  ]
+}
