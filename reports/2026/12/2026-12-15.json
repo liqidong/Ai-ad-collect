@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-15",
+  "title": "三维接触如何验收？Mac 实时桌面操作快在哪里？",
+  "edition_label": "算法研究日报 · 12 月 15 日（上海）",
+  "summary": "PRIMA 把接触语义写成几何和视觉验收条款；Skydive 把截图循环换成持续桌面流。",
+  "notice": "公开来源研究草稿。没有将 PRIMA 视作代码首发，也没有把 Skydive 视作常驻 Agent。知识库/RAG 与数据采集未选入可信新增。",
+  "verified_at": "2026-12-15T00:00:11.221Z",
+  "items": [
+    {
+      "id": "prima-contact-contract",
+      "title": "PRIMA：一张照片看不出悬空，怎样验收手脚和道具的接触？",
+      "sources": [
+        {
+          "title": "arXiv v1 正文与附录",
+          "url": "https://arxiv.org/html/2612.17240v1"
+        },
+        {
+          "title": "提交记录",
+          "url": "https://arxiv.org/abs/2612.17240"
+        },
+        {
+          "title": "作者项目页",
+          "url": "https://yuxuan-xue.com/prima/"
+        },
+        {
+          "title": "作者仓库开放状态",
+          "url": "https://github.com/YuxuanSnow/prima"
+        }
+      ],
+      "category": "数字人 / 几何",
+      "finding": "固定人体–物体接触清单，以有界优化及独立多视角复审修正悬空、穿透。",
+      "relevance": "可拆出手脚接触验收，不必替换已有数字人或场景表示。",
+      "action": "固定资产，比较无约束、几何约束与加复审，重点检查侧面和漏检。",
+      "caveat": "作者离线实验；代码待发布，不证明动力学或 4090 部署。",
+      "recency_label": "近期论文细读 · 非代码发布",
+      "source_date": "2026-12-10（arXiv v1 提交）",
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-15/prima-contact-contract.md"
+    },
+    {
+      "id": "skydive-streaming-computer-use",
+      "title": "Skydive：Mac 实时桌面操作变快，哪些速度数字真的有用？",
+      "sources": [
+        {
+          "title": "OpenAI 正式发布与对照实验",
+          "url": "https://openai.com/index/meet-skydive/"
+        },
+        {
+          "title": "官方帮助：开放范围、授权和额度",
+          "url": "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac"
+        }
+      ],
+      "category": "大模型前沿用法",
+      "finding": "OpenAI 在 macOS 推出持续屏幕流的桌面操作；速度微测不等于整任务提速。",
+      "relevance": "用于无可靠 CLI 的可视检查、快速纠偏，而非后台常驻代理。",
+      "action": "符合资格时先在无敏感测试资产上做一次只读预览与中途纠偏。",
+      "caveat": "作者实验；资格和地区受限、共用额度，不默认账号已开放。",
+      "recency_label": "官方新发布 · 分批开放",
+      "source_date": "2026-12-14（OpenAI 发布）",
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-15/skydive-streaming-computer-use.md"
+    }
+  ]
+}
