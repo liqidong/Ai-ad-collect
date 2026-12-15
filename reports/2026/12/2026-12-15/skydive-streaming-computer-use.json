@@ -1,0 +1,58 @@
+{
+  "id": "skydive-streaming-computer-use",
+  "title": "Skydive：Mac 实时桌面操作变快，哪些速度数字真的有用？",
+  "problem": "截图式电脑代理通常串行等待截图、理解、发动作、再截图。用户想插话修正或要求逐步预览时，等待可能比鼠标动作更显著。相比上一期 Codex 压缩纠偏，这是前台桌面交互，不是后台编码工作流。",
+  "inputs": "经授权的 macOS 实时屏幕流、用户文本或可选麦克风语音、当前打开的应用状态；首次使用分别申请屏幕与交互权限。官方介绍的是推理/交互，未披露可复现的模型训练配方。",
+  "outputs": "在本机应用上点击、输入或导航，也可用覆盖层标注并提示；操作可暂停、停止或由人接管。它不是给 Ubuntu 派活的常驻云电脑。",
+  "pipeline": [
+    {
+      "title": "在可用账户启动独立桌面会话",
+      "explanation": "更新 macOS ChatGPT 应用，按侧栏 Skydive 入口进入；只尝试读屏可先不授麦克风，文字可直接输入。点击输入需要另外授权，按需要授最少权限。"
+    },
+    {
+      "title": "屏幕、语音与动作并行",
+      "explanation": "模型持续接收整屏画面，允许在动作运行时观察界面变化；语音按流输入。可在接下来一步发生前用文字或语音更正，并用屏幕标注解释位置。"
+    },
+    {
+      "title": "把介入和验收变成实际动作",
+      "explanation": "先用一次性示例：在本机 GUI 中打开非敏感测试渲染，让它标出对比窗口，再要求切换预览顺序但不写文件。观察何时完成、是否遵从纠偏。要终止用 Stop，鼠标介入不等同于结束所有动作。"
+    }
+  ],
+  "mechanism": "以持续屏幕流替换按需截图的低频往返；产品还重做输入和推理传输。速度分两层：见到变化后点击的反应时间，以及完成指定桌面任务的总时间。任何一层都不等于所有应用会快同样倍数。",
+  "results": [
+    {
+      "claim": "官方报告动作响应速度有显著变化",
+      "evidence": "发布文：相较旧 ChatGPT 电脑操作的 GPT‑6.1 Terra Fast，同模型对照的动作反应时间在 Default/ Fastest 档分别快 17× / 26×；这是看见信息再点击的反应测试。",
+      "source": "https://openai.com/index/meet-skydive/#a-new-era-of-computing"
+    },
+    {
+      "claim": "完整任务提速小于动作微测",
+      "evidence": "官方 OSWorld 2.1 桌面任务实验约 2 分钟/任务，对照约 11 分钟，报告成功率相近但该段未列出两臂精确成功率。不能当成 Mac 上具体应用的实测。",
+      "source": "https://openai.com/index/meet-skydive/"
+    },
+    {
+      "claim": "首批可用性与额度分层",
+      "evidence": "帮助中心列 Pro 100/200/500（Pro 不含 EEA、英国、瑞士）和 Business Premium；Fastest 为 Pro 500。与 ChatGPT Work/Codex 共用额度，监听也计入；出现侧栏入口才是该账号已可试的直接证据。",
+      "source": "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac"
+    }
+  ],
+  "limitations": [
+    "现阶段是 macOS 前台交互逐步开放，不代表所有付费档位或地区可用；不以发布文的概称推断其他套餐。",
+    "网站和软件自身加载 / 渲染速度仍是上限；未独立运行、不假定后台自动化、Linux 或任意 API 接入。",
+    "发布文称不保留屏幕/音频媒体；安全检查标记时可能保留文字转述或动作记录。初次对比用无敏感内容的测试文件。"
+  ],
+  "engineering_notes": [
+    "优先用于没有稳定 CLI 的可视验收，不取代有固定输入输出、可重放的脚本。比较首动作等待、总任务时间、纠偏是否送达和产物正确性；注意区分网络等待与工具动作。"
+  ],
+  "sources": [
+    {
+      "title": "OpenAI 正式发布与对照实验",
+      "url": "https://openai.com/index/meet-skydive/"
+    },
+    {
+      "title": "官方帮助：开放范围、授权和额度",
+      "url": "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac"
+    }
+  ],
+  "read_scope": "核读 2026-12-14 官方发布与帮助中心；区分作者对照、资格与建议测试。没有开通、操作用户桌面或独立计时。"
+}
