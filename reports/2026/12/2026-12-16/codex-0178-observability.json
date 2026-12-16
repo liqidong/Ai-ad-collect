@@ -1,0 +1,57 @@
+{
+  "id": "codex-0178-observability",
+  "title": "Codex CLI 0.178.0：派工日志更全，仍不能拿日志代替验收",
+  "problem": "此前的非交互 JSONL 更容易观察子代理创建，但一些未生成专用记录的工具尝试、hook 和后续执行对消费者不可见。新版本增强观察面，并修正运行中目标的 CLI 退出时机。",
+  "inputs": "0.178.0 CLI、以 `codex exec --json` 启动的可控任务、同目录版本基线。若测续跑，使用保存在该 CLI 环境的明确线程 ID；交互式目标命令只在支持的会话测试。",
+  "outputs": "更丰富的 JSONL 生命周期、同 ID 的事件配对、既有 `error` 类型上的警告严重度；支持目标的非交互执行更晚交付最终结果；续跑/分支保留已保存的模型等参数，除非显式覆盖。",
+  "pipeline": [
+    {
+      "title": "构造可复现任务",
+      "explanation": "固定版本、仓库与权限，安排一个无副作用工具检查、一项子代理任务和一个可预期警告；避免用真实部署任务作首测。"
+    },
+    {
+      "title": "按生命周期处理 JSONL",
+      "explanation": "按 item ID 关联启动和完成，通用工具项只提供名称，不从事件猜参数或结果。对未完成或中断状态显式记录；`error` 类型中的 `severity: warning` 与真正错误分开。"
+    },
+    {
+      "title": "以真实产物验收",
+      "explanation": "独立记录退出码、父线程最终状态、子代理产物、测试和可审核 diff；活跃目标补做后续轮时，不以第一次出现的 final 文本提前判定结束。"
+    }
+  ],
+  "mechanism": "#66906 在缺少专用事件时发通用工具项，并尽量避免和专用项重复。它为部分组件增加连续读取所需的事件，同时兼容已有类型，不增加可代替任务验收的证据。#66928 与该日志机制不同，修复活跃目标后续轮被非交互进程过早返回的问题。",
+  "results": [
+    {
+      "claim": "发行说明与合并 PR",
+      "evidence": "0.178.0 发布页记录工具、hook、协作事件和警告；#66906 写明单元覆盖与 CLI 集成测试。通用事件没有参数或返回值，未完成工具仍可能只看见开始。",
+      "source": "https://github.com/openai/codex/pull/66906"
+    },
+    {
+      "claim": "续跑与结束顺序",
+      "evidence": "发行说明区分持久目标的后续轮等待（#66928）和 resume/fork 默认沿用模型、provider、推理档位（#66960/#67523）。这是流程能力，不是编码准确率、推理时限或成本提升。",
+      "source": "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
+    }
+  ],
+  "limitations": [
+    "未实跑新版。不要从本地 CLI 输出推断 Cloud、桌面和不同 provider 全部一致，也不把有事件当作任务已经验收。",
+    "`/goal`、`/persistent` 和睡眠中干预依赖支持的聊天；不能推断任意线程都具备长期后台运行，也不保证进程重启后的副作用只发生一次。"
+  ],
+  "engineering_notes": [
+    "先核对 `codex --version`，在临时仓对比两个版本的 JSONL：事件是否有配对、警告是否误触发失败、调用已发出但未完成时是否仍为 pending。",
+    "把模型配置、worker ID、验收产物哈希和测试结论单独落盘。回放只读日志，不用重放副作用测试工具。"
+  ],
+  "sources": [
+    {
+      "title": "Codex CLI 0.178.0 发布",
+      "url": "https://github.com/openai/codex/releases/tag/rust-v0.178.0"
+    },
+    {
+      "title": "JSONL 事件变化 #66906",
+      "url": "https://github.com/openai/codex/pull/66906"
+    },
+    {
+      "title": "活跃目标的 CLI 退出修正 #66928",
+      "url": "https://github.com/openai/codex/pull/66928"
+    }
+  ],
+  "read_scope": "核对发行说明及合并 PR；未安装或执行 CLI，发布说明的测试不等于独立复现。"
+}
