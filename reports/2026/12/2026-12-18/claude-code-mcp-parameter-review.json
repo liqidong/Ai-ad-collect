@@ -1,0 +1,67 @@
+{
+  "id": "claude-code-mcp-parameter-review",
+  "title": "Claude Code 2.1.352：MCP 参数级审批与跨分支审查，先验证权限再上线",
+  "problem": "多个 Agent 可以调用同一个 MCP 工具，却不应对所有仓库或环境拥有同一写权限。层叠分支需按归属审查，单看最终 diff 容易把基础重构的问题记到上层实验。",
+  "inputs": "Claude Code CLI v2.1.352，测试配置、注册后的准确 MCP 工具名与真实输入 schema；审查时另需一个练习仓库的基础分支及建立在其上的分支。",
+  "outputs": "版本说明称配置可按 MCP 单参数拒绝或要求确认；/code-review --stack 给出按分支分组的审查意见。分组意见、权限提示和工作流恢复都不是测试通过、持久产物或服务器授权证明。",
+  "pipeline": [
+    {
+      "title": "核版本和实际入口",
+      "explanation": "记录 CLI 版本、加载的设置范围和工具名。新版发布说明把 MCP 单参数 deny/ask 扩展到设置文件，但当前权限文档同节仍给出相反说明；不能只凭规则被保存认定生效。"
+    },
+    {
+      "title": "用无真实副作用的本地对象跑审批对照",
+      "explanation": "选本地模拟 MCP，不给生产凭据。当前版本和旧版本分别验证匹配值、不同正常值及缺失值；用配置诊断和测试处理器计数同时检查：拒绝必须没有调用，ask 未批准也没有调用，正常值走既有权限。模式、版本、工具名、字段及观察到的执行状态写入记录。"
+    },
+    {
+      "title": "审查两层分支，独立验收",
+      "explanation": "建立 base→feature 两层练习分支，让两层各有一个可识别的审查点。运行 /code-review --stack，在本地核对归因是否随分支走，不加 --comment；另跑测试并保留 commit 与产物清单。"
+    },
+    {
+      "title": "工作流恢复与执行恢复分开",
+      "explanation": "发布说明修复额度重置或恢复时 workflow agent 从头开始。验证时比较重启前后的步骤 ID、尝试次数与持久回执，不把继续对话当作恢复进程或自动保证副作用仅一次。"
+    }
+  ],
+  "mechanism": "粗粒度规则以工具为单位；细粒度 deny/ask 更接近工具与目标的组合。官方通用说明只支持一个顶层字段，字段未传不会匹配，不能把它推导为多个字段的 AND 规则或完整 allowlist。跨分支审查把报告归到变更所属分支，但不替代 CI 或真实写权限。两项新功能均需按本机实际版本与入口验收。",
+  "results": [
+    {
+      "claim": "稳定版新增设置文件里的 MCP 单参数 deny/ask。",
+      "evidence": "发布页列出同一操作按 repo 参数模式收窄的示例；官方权限文档同时仍称会跳过带括号的 MCP 设置规则、仅说明 CLI 否决入口。两份一手来源不一致，未独立运行以消解。",
+      "source": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+    },
+    {
+      "claim": "新增一次审查整叠分支。",
+      "evidence": "发布页说明 /code-review --stack 按分支显示 findings；--comment 会把对应意见发送到各自 PR。本期未执行命令、向 PR 评论或测准确率。",
+      "source": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+    },
+    {
+      "claim": "修复 workflow agent 在额度重置或恢复后从头开始的问题。",
+      "evidence": "仅官方修复说明，没有用户工作流复现、成功率或性能数字；会话续接与外部进程、作业检查点、去重仍需分开核查。",
+      "source": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+    }
+  ],
+  "limitations": [
+    "2026-12-17 UTC 发布，稳定标签；不把版本说明外推到 Claude Desktop 其他模式、API 或所有企业网关。未测试规则是否实际生效。",
+    "权限文档与发布说明的矛盾尚存；配置语法和参数模式不能替代远端账号授权、后端 allowlist 或最小权限凭据。没有凭据时的本地模拟不是生产测试。",
+    "旧版和新版本的文档可能覆盖不同范围；字段省略、异名工具和非 MCP 渠道必须有独立限制。"
+  ],
+  "engineering_notes": [
+    "先在 CPU mock 中观察实际 dispatcher 是否调用；不在生产或真实 GitHub 写入上做试验。尚不确定时让写入工具保持整体人工审核，并用服务端只读或限定凭据。",
+    "用同一条 commit 和工作区路径对照审查记录、测试日志和产物哈希。审查归因可帮忙安排修复顺序，不能用评论已生成或 UI Done 作为验收。"
+  ],
+  "sources": [
+    {
+      "title": "Claude Code v2.1.352 官方发布",
+      "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+    },
+    {
+      "title": "官方权限文档：输入参数匹配",
+      "url": "https://code.claude.com/docs/en/permissions#match-by-input-parameter"
+    },
+    {
+      "title": "官方文档：配置范围与优先级",
+      "url": "https://code.claude.com/docs/en/settings"
+    }
+  ],
+  "read_scope": "核读固定版本 CHANGELOG、发布 feed、权限参数匹配和设置说明；识别当前文档冲突。未安装 CLI、验证真实写入或运行栈审查。"
+}
