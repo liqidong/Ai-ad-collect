@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-18",
+  "title": "FlexAvatar++ 怎样补同表情视角？Claude Code 怎样验证更细的审批？",
+  "edition_label": "2026 年 12 月 18 日",
+  "summary": "FlexAvatar++ 以几何条件和连续相机轨迹合成同表情视图，再分开做静态重建与驱动。Claude Code 新版细化审批和跨分支审查，但 MCP 配置尚需对照验证。",
+  "notice": "知识库 / RAG、采集 / 工具本期无纳入的可靠新增。论文数字为作者报告，CLI 功能来自发布说明；未运行模型或在生产环境验证。",
+  "verified_at": "2026-12-18T00:02:13.859Z",
+  "items": [
+    {
+      "id": "flexavatarpp-rms-gaussian-head",
+      "title": "FlexAvatar++：已知相机下合成同表情视图，再重建可驱动高斯头",
+      "sources": [
+        {
+          "title": "arXiv 提交记录",
+          "url": "https://arxiv.org/abs/2612.23969"
+        },
+        {
+          "title": "v2 正文、表 I–IV 和附录",
+          "url": "https://arxiv.org/html/2612.23969v2"
+        },
+        {
+          "title": "作者项目页及演示",
+          "url": "https://pengc02.github.io/flexavatarpp/"
+        },
+        {
+          "title": "同作者 CVPR 2026 版本",
+          "url": "https://pengc02.github.io/flexavatar/"
+        }
+      ],
+      "category": "数字人 / 几何",
+      "finding": "以 FLAME 深度和插值相机驱动 Wan 补出同表情视图，再前馈得到静态高斯，轻量 UV 残差分支用于动态驱动。",
+      "relevance": "同表情补视角与实拍收尾有参考价值；不是同名 FlexAvatar 的直接升级包，也未证明可交付 Mesh 更准确。",
+      "action": "先在固定真图锚点下做等量的侧视替换对照，分开验收未见真实视角和无纹理 Mesh。",
+      "caveat": "作者 80 GB GPU 创建约 7 分钟；未找到正式代码、扩展权重或商用许可。渲染指标不等于几何真值。",
+      "recency_label": "12 月 16 日 v2 · 论文与演示",
+      "source_date": "2026-12-16",
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-18/flexavatarpp-rms-gaussian-head.md"
+    },
+    {
+      "id": "claude-code-mcp-parameter-review",
+      "title": "Claude Code 2.1.352：MCP 参数级审批与跨分支审查，先验证权限再上线",
+      "sources": [
+        {
+          "title": "Claude Code v2.1.352 官方发布",
+          "url": "https://github.com/anthropics/claude-code/releases/tag/v2.1.352"
+        },
+        {
+          "title": "官方权限文档：输入参数匹配",
+          "url": "https://code.claude.com/docs/en/permissions#match-by-input-parameter"
+        },
+        {
+          "title": "官方文档：配置范围与优先级",
+          "url": "https://code.claude.com/docs/en/settings"
+        }
+      ],
+      "category": "大模型前沿用法",
+      "finding": "稳定版说明新增 MCP 单参数 deny/ask 设置与 /code-review --stack；官方权限文档对配置文件仍有相反说明。",
+      "relevance": "精细审批可减少全放行或全拒绝；堆叠审查便于把问题归到正确实验分支。",
+      "action": "先用无副作用 mock 检查实际拦截、审批和执行分支；试栈审查时不加 --comment。",
+      "caveat": "未独立验证 MCP 设置可用性；审查和会话续接都不证明执行成功或 GPU 进程恢复。",
+      "recency_label": "12 月 17 日稳定发布 · 权限文档存在冲突",
+      "source_date": "2026-12-17",
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-18/claude-code-mcp-parameter-review.md"
+    }
+  ]
+}
