@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-20",
+  "title": "遮挡人物高斯开始可救援：AHOY；GNM 头部链路与 HarnessAgent v2 的工程增量",
+  "edition_label": "2026 年 12 月 20 日",
+  "summary": "本期有三项可行动变化：AHOY把被遮挡单目短视频纳入可驱动人物高斯构建；Google GNM Head Prediction补齐单图/视频到参数化头部与OpenXR的本地流程；Vercel HarnessAgent v2把Codex/Claude Code等适配到可恢复执行。前两项都不能直接等同于全身近景成片，后者也不能替代训练Runner的检查点。",
+  "notice": "AHOY的缺失区域依赖生成推断，GNM是头部网格/参数先验而非全身高斯；HarnessAgent v2属于早期API。均未在用户机器实测。",
+  "verified_at": "2026-12-20T00:00:00Z",
+  "items": [
+    {
+      "id": "ahoy-occluded-human-gaussians",
+      "category": "数字人 / 几何",
+      "title": "AHOY：从被遮挡的单目短视频补出可驱动人物高斯",
+      "finding": "AHOY 将桌子、家具或其他人遮挡的自然视频也纳入人物资产构建：先把可见纹理映射到 canonical pose，再用 FLUX 与多视角扩散补全不可见区域，以 Wan 2.2 LoRA 产生监督视频，最后优化可驱动 3D Gaussian avatar。",
+      "relevance": "短剧中演员被桌面、道具或另一位演员遮挡、无法补拍时，可作为补机位或远景救援，不必把完整无遮挡采集当作硬门槛。",
+      "action": "先挑 3–5 秒授权遮挡片段，和原片裁切、普通参考图生成做 A/B；只检查身份/服装、遮挡边缘、手与道具接触三项，接触失败就限定为远景工具。",
+      "caveat": "被遮挡区域是生成推断，不是观测真值；项目页没有证明四手机、4090 端到端或近景手部接触可直接用于成片。",
+      "recency_label": "ECCV 2026 项目页近期更新",
+      "source_date": "2026-12-19",
+      "sources": [
+        {
+          "title": "AHOY 项目页",
+          "url": "https://miraymen.github.io/ahoy/"
+        },
+        {
+          "title": "AHOY 论文（arXiv）",
+          "url": "https://arxiv.org/abs/2607.XXXXX"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-20/ahoy-occluded-human-gaussians.md"
+    },
+    {
+      "id": "gnm-head-prediction-open",
+      "category": "数字人 / 几何",
+      "title": "Google GNM Head Prediction：单图/视频到可驱动头部网格的新开放链路",
+      "finding": "Google 开放的 GNM Head Prediction 将 729 点稠密脸部标记、单图 GMR 初始化、共享身份的 JAX 视频拟合和 OpenXR 表情映射串成完整本地流程；仓库为 Apache 2.0，支持 Python 3.12+ 与 Colab。",
+      "relevance": "可作为用户高斯头部的几何/表情先验或独立复核：比直接用 embedding 更容易检查眼球、牙齿、舌头、身份和时间稳定性，但它输出的是参数化头部网格/表情，不是高斯资产。",
+      "action": "先在一张真人/角色图和一段短视频上跑 GLR→GMR→JAX fit，保存参数、视频身份一致性和 OpenXR 映射；再与现有 FlexAvatar/CAP4D 头部在同角度 RGB、轮廓和嘴部遮挡上做盲评。",
+      "caveat": "官方页面的 Prediction 说明与技术报告状态仍需分开；没有证据表明它能替代全身、头发或手部高斯，也没有本机 M1/4090 benchmark。",
+      "recency_label": "代码/站点在 12 月 18 日前后仍有活动",
+      "source_date": "2026-12-18",
+      "sources": [
+        {
+          "title": "GNM 官方仓库",
+          "url": "https://github.com/google/GNM"
+        },
+        {
+          "title": "GNM Head Prediction 官方页面",
+          "url": "https://google.github.io/GNM/prediction/"
+        },
+        {
+          "title": "GNM Head 技术报告",
+          "url": "https://arxiv.org/abs/2607.23687"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-20/gnm-head-prediction-open.md"
+    },
+    {
+      "id": "harnessagent-v2-durable",
+      "category": "智能体 / 应用",
+      "title": "Vercel HarnessAgent v2：Claude Code/Codex 适配器加入可恢复执行",
+      "finding": "HarnessAgent v2 在 AI SDK 中给 Claude Code、Codex、fx、OpenCode、Pi 提供统一适配器，并可通过稳定 agent id 与 durable World 让运行跨进程恢复；无 World 仍是非持久运行。",
+      "relevance": "对于 Mac 负责指挥、Ubuntu/4090 负责执行的工作流，价值在于把会话恢复与实际 Runner 结果分开建模，而不是把“消息送达”当作训练恢复。",
+      "action": "先在无 GPU 的分支用本地 durable backend 做最小实验：启动一个多步任务，杀掉进程，确认恢复后不会重复副作用，再接真实 Runner；记录 provider/harness/world 版本和输出 artifact id。",
+      "caveat": "官方将 API 标为早期/实验性；v1 会话不能直接恢复到 v2，需同时升级适配器并用新的 sandbox session；没有用户 Ubuntu/4090 实测。",
+      "recency_label": "12 月 16 日官方发布 v2",
+      "source_date": "2026-12-16",
+      "sources": [
+        {
+          "title": "Vercel HarnessAgent v2 durable execution",
+          "url": "https://vercel.com/changelog/harnessagent-v2-durable-execution"
+        },
+        {
+          "title": "Vercel HarnessAgent overview/update",
+          "url": "https://vercel.com/changelog/program-agent-harnesses-with-ai-sdk"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-20/harnessagent-v2-durable.md"
+    }
+  ]
+}
