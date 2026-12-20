@@ -1,0 +1,55 @@
+{
+  "id": "durable-harness-event-log",
+  "title": "durable-harness：用Workflow World事件日志恢复Codex/Claude Code会话",
+  "problem": "Coding Agent崩溃或跨机器后，如何恢复当前turn并避免重复执行不可安全重放的工具调用。",
+  "inputs": "Agent session、模型请求、工具调用、Workflow SDK World和虚拟/沙箱工作区。",
+  "outputs": "事件日志化的会话、可恢复turn、steer/prompt/followUp排队语义、跨宿主适配器（Pi/OpenCode/fx/Claude Code/Codex）。",
+  "pipeline": [
+    {
+      "title": "建立Workflow run",
+      "explanation": "每个agent session映射为一个World-backed workflow run，保存对话和turn状态。"
+    },
+    {
+      "title": "记录模型/工具事件",
+      "explanation": "将模型请求、响应与工具调用写入事件日志，恢复时从日志重建状态。"
+    },
+    {
+      "title": "恢复与去重",
+      "explanation": "进程或机器崩溃后从日志继续turn，并对不安全工具调用避免再次执行。"
+    },
+    {
+      "title": "宿主适配",
+      "explanation": "按Claude Code、Codex等宿主区分steer与prompt/followUp在运行中如何排队，避免把一个宿主的语义套到另一个。"
+    }
+  ],
+  "mechanism": "durable World把对话、turn和工具事件外部化，恢复依赖事件日志而非模型上下文；控制消息类型与宿主能力表共同决定可干预性。",
+  "results": [
+    {
+      "claim": "README声称崩溃后可在另一台机器从事件日志恢复turn，并避免不安全工具调用重复执行。",
+      "evidence": "README opening description",
+      "source": "https://github.com/vercel-labs/durable-harness/blob/main/packages/durable-harness/README.md"
+    },
+    {
+      "claim": "文档明确标注项目处于0.x experimental，API可能变化。",
+      "evidence": "Experimental note",
+      "source": "https://github.com/vercel-labs/durable-harness/blob/main/packages/durable-harness/README.md"
+    }
+  ],
+  "limitations": [
+    "0.x API不稳定。",
+    "示例默认使用Vercel Sandbox/virtual workspace，不等于Ubuntu本机GPU进程恢复。",
+    "未提供用户训练Runner的checkpoint语义、exactly-once副作用证明或4090实测。"
+  ],
+  "engineering_notes": [
+    "只先做无GPU两步文件任务，故意杀进程验证恢复与去重。",
+    "事件记录必须附host ID、provider PID/start time、artifact path/hash。",
+    "训练任务仍需自己的checkpoint、幂等键和artifact验收层。"
+  ],
+  "sources": [
+    {
+      "title": "durable-harness官方README",
+      "url": "https://github.com/vercel-labs/durable-harness/blob/main/packages/durable-harness/README.md"
+    }
+  ],
+  "read_scope": "阅读官方README的durable World、event log、experimental note与Sending messages表格；未运行代码。"
+}
