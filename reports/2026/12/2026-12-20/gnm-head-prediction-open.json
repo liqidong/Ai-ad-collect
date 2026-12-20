@@ -1,0 +1,62 @@
+{
+  "id": "gnm-head-prediction-open",
+  "title": "Google GNM Head Prediction：单图/视频到可驱动头部网格",
+  "problem": "头部高斯工作流常把检测、初始化、视频身份一致性和驱动映射分散在多个工具，难以做可追溯的几何/表情复核。",
+  "inputs": "单张裁剪人脸或单目视频；Python 3.12+环境；GLR/GMR与JAX fitter模型权重。",
+  "outputs": "729点稠密标记、GNM参数化头部网格（含眼球、牙齿、舌头）、共享身份的视频拟合结果，以及OpenXR 68维表情权重。",
+  "pipeline": [
+    {
+      "title": "GLR稠密标记",
+      "explanation": "从图像预测729个脸部与口腔标记并给出不确定性，输出几何观测。"
+    },
+    {
+      "title": "GMR初始化",
+      "explanation": "单次前向从裁剪RGB预测GNM身份、表情和相机空间姿态，作为拟合初值。"
+    },
+    {
+      "title": "JAX视频拟合",
+      "explanation": "对整段视频优化共享身份，同时加入碰撞约束和时间平滑，输出稳定的身份/表情/头部姿态参数。"
+    },
+    {
+      "title": "OpenXR映射",
+      "explanation": "将GNM表情和眼睛注视参数映射到68个OpenXR face-tracking权重，供现有头部驱动链路使用。"
+    }
+  ],
+  "mechanism": "GNM把身份、表情、头部姿态、眼球、牙齿和舌头放进解耦的参数化统计头部模型；Prediction用稠密标记和视频拟合约束同一身份。",
+  "results": [
+    {
+      "claim": "官方页面提供GLR、GMR、JAX拟合、OpenXR转换和本地Quickstart。",
+      "evidence": "GNM Prediction页面的Pipeline、Models和Quick Start段落。",
+      "source": "https://google.github.io/GNM/prediction/"
+    },
+    {
+      "claim": "GNM仓库采用Apache 2.0并定位为参数化人头生态。",
+      "evidence": "官方README。",
+      "source": "https://github.com/google/GNM"
+    }
+  ],
+  "limitations": [
+    "头部参数化网格不是全身高斯，也没有头发、衣服和手部连续性。",
+    "官方页面标注技术报告仍在补充，未提供用户设备上的性能数据。",
+    "能否提升用户现有FlexAvatar/CAP4D要通过同角度RGB、轮廓和口腔遮挡对比验证。"
+  ],
+  "engineering_notes": [
+    "先作为几何/表情先验和独立复核，不直接替换高斯头。",
+    "把模型版本、输入裁剪、yaw分桶、视频身份漂移和OpenXR输出保存到实验收据。"
+  ],
+  "sources": [
+    {
+      "title": "GNM Head Prediction 官方页面",
+      "url": "https://google.github.io/GNM/prediction/"
+    },
+    {
+      "title": "GNM 官方仓库",
+      "url": "https://github.com/google/GNM"
+    },
+    {
+      "title": "GNM Head 技术报告",
+      "url": "https://arxiv.org/abs/2607.23687"
+    }
+  ],
+  "read_scope": "已读官方仓库README与Prediction页面；未独立运行模型或读取完整技术报告实验表。"
+}
