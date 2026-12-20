@@ -1,0 +1,49 @@
+{
+  "id": "ahoy-occluded-human-gaussians",
+  "title": "AHOY：从被遮挡的单目短视频补出可驱动人物高斯",
+  "problem": "现有可驱动人物高斯通常要求无遮挡、完整姿态或多视角采集；短剧素材常被桌子、道具或另一演员遮挡，缺失区域没有观测。",
+  "inputs": "自然单目人物视频，人物可被家具、桌面或其他人部分遮挡；可见纹理、DensePose对应关系和视频上下文。",
+  "outputs": "补全后的 canonical 人物表示、可驱动 3D Gaussian avatar，以及可放入新 3D 场景的动画结果。",
+  "pipeline": [
+    {
+      "title": "可见区域归一化",
+      "explanation": "从被遮挡视频提取人物可见纹理与 DensePose/姿态对应，映射到 canonical pose；输出可观测的身份和服装区域。"
+    },
+    {
+      "title": "缺失区域生成监督",
+      "explanation": "用 FLUX 与多视角扩散先补出未被观察的区域，并用 Wan 2.2 LoRA 生成身份保持的监督视频；输出的是先验补全，不是实测遮挡后的真值。"
+    },
+    {
+      "title": "人物高斯优化",
+      "explanation": "把观测视频与生成监督共同用于可驱动 Gaussian avatar 的构建，再用姿态驱动检查新视角和动画。"
+    },
+    {
+      "title": "短剧验收",
+      "explanation": "把输出放入目标镜头，分别检查身份/服装、遮挡边缘、手-物接触；近景接触失败时只能作为远景或补机位工具。"
+    }
+  ],
+  "mechanism": "核心是 hallucination-as-supervision：生成完整多视角/动作监督，弥补单目遮挡下的不可见区域，再用 Gaussian 表示承载驱动。",
+  "results": [
+    {
+      "claim": "方法面向家具、物体和其他人造成的重遮挡自然视频。",
+      "evidence": "项目页摘要与方法概览。",
+      "source": "https://miraymen.github.io/ahoy/"
+    }
+  ],
+  "limitations": [
+    "不可见区域是生成推断，身份、服装纹理和接触关系需要逐镜头验收。",
+    "未看到四手机或RTX 4090端到端生产实测。",
+    "不能把生成出的手-道具接触当作物理或表演真值。"
+  ],
+  "engineering_notes": [
+    "在Video Studio中新增资产类型occluded_actor_recovery，保存原片、遮挡掩码、补全区域和禁止近景/接触的限制。",
+    "先用3–5秒片段做CPU/低成本A/B，不要先替换全身主线。"
+  ],
+  "sources": [
+    {
+      "title": "AHOY 项目页",
+      "url": "https://miraymen.github.io/ahoy/"
+    }
+  ],
+  "read_scope": "已读项目页摘要、方法概览和输入/输出描述；未复现代码或GPU训练。"
+}
