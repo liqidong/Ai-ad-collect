@@ -1,0 +1,54 @@
+{
+  "id": "dcode-028-mcp-context",
+  "title": "Deep Agents Code 0.2.28：默认延迟加载 MCP，并诊断上下文开销",
+  "problem": "工具多时，把描述全装进初始上下文会抢占任务预算；但按需发现也可能花额外回合或漏找工具。只数已登记工具无法判断实际上发给了模型多少内容。",
+  "inputs": "已配置的 MCP 服务和工具描述、模型供应商及是否使用 Anthropic 原生搜索、同一条调用一个只读工具的请求。",
+  "outputs": "延迟加载项与可直接调用项的清单，上下文分项开销及工具搜索轨迹。",
+  "pipeline": [
+    {
+      "title": "看注册和分发",
+      "explanation": "在 /tools 或 dcode tools list 核对有哪些工具延迟加载；明确本次走客户端分发还是供应商原生搜索。"
+    },
+    {
+      "title": "定位开销",
+      "explanation": "运行 /context-doctor，先找大的类别，再沿 MCP 服务和工具说明逐项排查；不要把工具描述开销和工具返回内容混为一项。"
+    },
+    {
+      "title": "回放有答案的任务",
+      "explanation": "固定同一模型和工具集，比较首轮发送量、搜索额外往返、工具命中、最终 token 和延迟；记录用量与诊断估算之间的差异。"
+    }
+  ],
+  "mechanism": "将延迟加载的 MCP 工具保留在单独清单，按需查找后分发；Anthropic 原生搜索路径不叠加默认客户端分发。诊断改进提供可按来源定位的开销视图，并不是新的权限系统。",
+  "results": [
+    {
+      "claim": "版本更改默认行为",
+      "evidence": "0.2.28 的版本说明和合并 PR #8629 明列默认分发及原生搜索例外。",
+      "source": "https://github.com/langchain-ai/deepagents/pull/8629"
+    },
+    {
+      "claim": "开销可细分到 MCP 服务与工具",
+      "evidence": "发布说明列出 /context-doctor 排序、最昂贵工具、聚合提示项和每插件技能统计；未给出真实任务降本对照。",
+      "source": "https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code%3D%3D0.2.28"
+    }
+  ],
+  "limitations": [
+    "未安装或调用；没有可引用的独立节省比例。",
+    "不同 token 计量和缓存规则会影响实际计费。",
+    "可发现的工具不代表应授权调用；首次试跑使用模拟只读服务。"
+  ],
+  "engineering_notes": [
+    "只开与本任务相关的工具；同时报告工具命中率与延迟，避免为了省首轮 token 损害成功率。",
+    "比较版本时固定模型、工具 schema、缓存策略和任务样本。"
+  ],
+  "read_scope": "已查官方 0.2.28 版本说明、0.2.27 对照和默认分发的合并 PR；没有复现。",
+  "sources": [
+    {
+      "title": "0.2.28 发布说明",
+      "url": "https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code%3D%3D0.2.28"
+    },
+    {
+      "title": "默认 MCP 分发 PR",
+      "url": "https://github.com/langchain-ai/deepagents/pull/8629"
+    }
+  ]
+}
