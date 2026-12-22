@@ -4,6 +4,9 @@
 
 ## 阅读
 
+- [2026-12-22：Claude 5.6 迁移边界与 Deep Agents Code 的 MCP 上下文诊断](reports/2026/12/2026-12-22.md)
+- [2026-12-22 结构化 JSON](reports/2026/12/2026-12-22.json)
+
 - [2026-12-21：AvatarPointillist代码开放、ReMe本地记忆与durable-harness恢复语义](reports/2026/12/2026-12-21.md)
 - [2026-12-21 结构化 JSON](reports/2026/12/2026-12-21.json)
 - [2026-12-20：遮挡人物高斯开始可救援：AHOY；GNM 头部链路与 HarnessAgent v2 的工程增量](reports/2026/12/2026-12-20.md)
