@@ -1,0 +1,59 @@
+{
+  "id": "dcode-remember-corrections",
+  "title": "Deep Agents Code 0.2.30：把重复返工转成待审批 Skill",
+  "problem": "用户对不同任务反复纠正相同工作流程时，助手可能继续忘记或把偶然要求变成全局规则；简单规则和多步骤方法需要不同存放方式。",
+  "inputs": "交互会话里两项不同任务中的同类纠正，项目环境与现有规则；用户主动调用 /remember。",
+  "outputs": "待 review 的项目 Skill 提议，或简单规则的 AGENTS.md 变更提议；批准前不保存。",
+  "pipeline": [
+    {
+      "title": "识别重复性",
+      "explanation": "同一纠正出现在两个不同任务中才提议多步专用 Skill，而不是只从一个成功或失败案例提炼。简单规则仍使用 AGENTS.md。"
+    },
+    {
+      "title": "展示提案与回放",
+      "explanation": "展示计划保存的内容，并对第三个任务只说明将如何执行，不实际运行。"
+    },
+    {
+      "title": "用户审批",
+      "explanation": "获得明确批准后才保存，项目特定技能留在项目内，不直接变成全局指令。"
+    },
+    {
+      "title": "复用前检查",
+      "explanation": "检查所依赖的测试命令或项目设置仍有效；检查失败或不能执行时先停并询问。"
+    }
+  ],
+  "mechanism": "/remember 的新增方式是通过更新工作流指令来要求有重复证据、可审核提案和第三任务 dry run，不是在线模型训练或无需人工的长期自我改写。",
+  "results": [
+    {
+      "claim": "正式版本新增",
+      "evidence": "Deep Agents Code 0.2.30 的 12 月 23 日发布说明列出重复纠正的项目 Skill 提议；PR #8564 已合并。",
+      "source": "https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code%3D%3D0.2.30"
+    },
+    {
+      "claim": "保存边界",
+      "evidence": "PR 描述两任务重复、第三任务无执行演示、审批后保存、依赖失效先停止。",
+      "source": "https://github.com/langchain-ai/deepagents/pull/8564"
+    }
+  ],
+  "limitations": [
+    "对纠正相同与否的判断仍由 Agent 作出，不能保证归纳正确。",
+    "未见同预算的返工率或长期学习稳定性实验；未运行 CLI。",
+    "不等于所有技能都自动学习；仍需显式调用、审核和依赖检查。"
+  ],
+  "engineering_notes": [
+    "用隔离测试仓库模拟两次纠正，例如只检查被修改阶段的输出，不清空已通过实验，然后给第三个不同任务做 dry run。",
+    "观察过度泛化、项目边界、审批前是否实际保存，且切换测试命令后是否暂停；保存前明确触发条件与停止条件。",
+    "可以独立借鉴这个审核方法，不依赖迁移现有 Agent 框架。"
+  ],
+  "sources": [
+    {
+      "title": "Deep Agents Code 0.2.30 release",
+      "url": "https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code%3D%3D0.2.30"
+    },
+    {
+      "title": "/remember 更新 PR",
+      "url": "https://github.com/langchain-ai/deepagents/pull/8564"
+    }
+  ],
+  "read_scope": "核对正式版本说明以及已合并 PR 的行为约束与设计说明；未实测命令或提案质量。"
+}
