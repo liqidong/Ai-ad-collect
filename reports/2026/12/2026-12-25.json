@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-25",
+  "title": "Agent 的执行恢复与插件测试：别把重试等同完成",
+  "edition_label": "2026年12月25日",
+  "summary": "本期聚焦两个工程边界：OpenAI Agents SDK 在会话故障后的动作与审批恢复，以及 Hermes 插件 SDK 的离线测试能力。",
+  "notice": "均为公开版本与原始实现说明，作者测试与工程判断分开；未自行运行。数字人、高斯、采集及 RAG 本期未确认足以改变选型的新发布。",
+  "verified_at": "2026-12-24T23:58:03.493Z",
+  "items": [
+    {
+      "id": "agents-sdk-recovery-boundaries",
+      "category": "大模型前沿用法",
+      "title": "OpenAI Agents SDK 0.30.0：工具已经执行，恢复时如何避免再做一次？",
+      "finding": "稳定 v0.30.0 修复 Session 审批恢复、延迟输入下已提交工具结果恢复，以及 hosted MCP WebSocket 超时的重放风险分类。",
+      "relevance": "工程 Agent 的恢复关键是区分动作已执行、状态已保存和回复已收到。",
+      "action": "用计数器模拟存储失败和网络超时；核验执行次数、call ID 与审批状态。",
+      "caveat": "仅特定 SDK 路径；不是跨服务 exactly-once 或 GPU 重启恢复保证。",
+      "recency_label": "12 月 24 日正式发布",
+      "source_date": "2026-12-24",
+      "sources": [
+        {
+          "title": "OpenAI Agents SDK v0.30.0",
+          "url": "https://github.com/openai/openai-agents-python/releases/tag/v0.30.0"
+        },
+        {
+          "title": "PR #6976：Session 写入失败后的审批恢复",
+          "url": "https://github.com/openai/openai-agents-python/pull/6976"
+        },
+        {
+          "title": "PR #6982：deferred input 与 tool end hook",
+          "url": "https://github.com/openai/openai-agents-python/pull/6982"
+        },
+        {
+          "title": "PR #6973：WebSocket 重放风险",
+          "url": "https://github.com/openai/openai-agents-python/pull/6973"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-25/agents-sdk-recovery-boundaries.md"
+    },
+    {
+      "id": "hermes-python-plugin-sdk",
+      "category": "智能体 / 应用",
+      "title": "Hermes 1.1 的 Python Plugin SDK：将 Agent 扩展变成可离线测试的接口契约",
+      "finding": "Hermes 1.1.0 提供 typed Python Plugin SDK、profile 服务与 TestHost/FakeServices 离线测试。",
+      "relevance": "使 Agent 工具、hook 和工程验收流程成为可维护、可独立测试的接口。",
+      "action": "先用一个无副作用的状态检查工具验证类型、失败分支及中断清理。",
+      "caveat": "SDK API 仍 beta，FakeServices 不包含真实中间件与多插件组合。",
+      "recency_label": "12 月 23 日稳定版内含 Beta SDK",
+      "source_date": "2026-12-23",
+      "sources": [
+        {
+          "title": "Hermes Agent v1.1.0 release",
+          "url": "https://github.com/NousResearch/hermes-agent/releases/tag/v1.1.0"
+        },
+        {
+          "title": "SDK 合并实现 PR #173060",
+          "url": "https://github.com/NousResearch/hermes-agent/pull/173060"
+        },
+        {
+          "title": "v1.1.0 Python plugin SDK guide",
+          "url": "https://github.com/NousResearch/hermes-agent/blob/v1.1.0/apps/docs/content/en/developer-guide/plugins/sdk-guide.md"
+        },
+        {
+          "title": "v1.1.0 TestHost reference",
+          "url": "https://github.com/NousResearch/hermes-agent/blob/v1.1.0/apps/docs/content/en/developer-guide/plugins/sdk/testing.md"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-25/hermes-python-plugin-sdk.md"
+    }
+  ]
+}
