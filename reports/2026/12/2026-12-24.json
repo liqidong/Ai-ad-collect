@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-24",
+  "title": "Agent 的技能复用边界：延迟工具、权限与可审核经验沉淀",
+  "edition_label": "2026年12月24日",
+  "summary": "本期跟进同一开源生态的两个不同层次：SDK 的 Skill/延迟工具/授权边界修正，以及 CLI 将重复纠正提议为可审查项目技能。",
+  "notice": "已核实发布和原始实现说明，未运行命令。数字人、RAG、采集及高斯新开放本期没有足够可信的增量。",
+  "verified_at": "2026-12-24T00:01:49.780Z",
+  "items": [
+    {
+      "id": "deepagents-skill-toolsearch",
+      "category": "智能体 / 应用",
+      "title": "Deep Agents 0.7.56：Skill、延迟工具和子代理的真实耦合",
+      "finding": "0.7.56 修复 Skill 点名的延迟工具与继承工具的子代理的搜索路径；固定加载 Skill 也核查读权限。",
+      "relevance": "避免代理工具路由被中间件顺序破坏或预加载绕过文件访问规则。",
+      "action": "用模拟只读工具跑父子代理和 pinned Skill 权限矩阵。",
+      "caveat": "发布与代码事实，未验证实际延迟和安全性。",
+      "recency_label": "12 月 23 日 SDK 发布",
+      "source_date": "2026-12-23",
+      "sources": [
+        {
+          "title": "SDK 0.7.56 release",
+          "url": "https://github.com/langchain-ai/deepagents/releases/tag/deepagents%3D%3D0.7.56"
+        },
+        {
+          "title": "工具搜索和 Skill/子代理 PR",
+          "url": "https://github.com/langchain-ai/deepagents/pull/8108"
+        },
+        {
+          "title": "Pinned Skill 权限 PR",
+          "url": "https://github.com/langchain-ai/deepagents/pull/8684"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-24/deepagents-skill-toolsearch.md"
+    },
+    {
+      "id": "dcode-remember-corrections",
+      "category": "大模型前沿用法",
+      "title": "Deep Agents Code 0.2.30：把重复返工转成待审批 Skill",
+      "finding": "0.2.30 /remember 将跨两个不同任务的重复纠正变成项目 Skill 提议，先 dry run 第三任务，经批准才保存。",
+      "relevance": "可把人工纠正、测试和研发规范转为可审核的经验，而不是让 Agent 无控制自改规则。",
+      "action": "模拟两次同类纠正与一次不同任务，观察提案与保存门槛。",
+      "caveat": "是工作流提示机制，未验证真实减少返工率。",
+      "recency_label": "12 月 23 日 CLI 发布",
+      "source_date": "2026-12-23",
+      "sources": [
+        {
+          "title": "Deep Agents Code 0.2.30 release",
+          "url": "https://github.com/langchain-ai/deepagents/releases/tag/deepagents-code%3D%3D0.2.30"
+        },
+        {
+          "title": "/remember 更新 PR",
+          "url": "https://github.com/langchain-ai/deepagents/pull/8564"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-24/dcode-remember-corrections.md"
+    }
+  ]
+}
