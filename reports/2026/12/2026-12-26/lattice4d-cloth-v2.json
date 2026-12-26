@@ -1,0 +1,59 @@
+{
+  "id": "lattice4d-cloth-v2",
+  "title": "Lattice 4D 的布料运动更新：把手与道具接触变成可测量的约束",
+  "problem": "只靠视频像素判断抓握、接球或折叠是否准确，容易漏掉深度方向穿插、物体轨迹漂移和被遮挡的手。Lattice 4D 是面向机器人与物理交互的同步多视角数据集，12 月 24 日升级其布料轨迹；它不是高斯渲染模型。",
+  "inputs": "四套硬件同步的 RGB-D 相机，约 60 Hz，RGB 1920×1200，含标定、纳秒时间戳与 33 段交互（18 段球、15 段衬衫）。姿态拟合输出包含 SMPL-X、MANO、MHR。",
+  "outputs": "统一世界坐标中的人体/手轨迹、球的六自由度运动、衬衫双层网格轨迹、点云及 HDF5/NPZ。数据卡说明布料为 30 Hz，7,998–11,263 顶点，9,442 帧；33 段均有 take_state.h5。球样例的单段 HDF5 约 4–9 MB。",
+  "pipeline": [
+    {
+      "title": "同步采集与坐标系",
+      "explanation": "输入各相机 RGB、深度、标定及硬件时间戳；将观测对齐到共享世界坐标（米）。先检查时间戳与 cam_to_world 约定，不要仅凭帧号拼接。"
+    },
+    {
+      "title": "人手与物体状态",
+      "explanation": "多视角联合拟合身体和手，保留 observed/inferred 有效性信息；球轨迹记录位置、旋转及角速度。遮挡下推断值不能当真实观测。"
+    },
+    {
+      "title": "布料 V2",
+      "explanation": "数据卡描述刚性掌部捏持锚点、CoTracker3 跨遮挡跟踪及 5 mm 层间约束。用接触锚与时间连续性稳定布料几何；12/15 段升级，三段空中抖动保留原有 A3 轨迹。"
+    },
+    {
+      "title": "数据打包与工程验收",
+      "explanation": "使用同一 take 的 HDF5、SMPL-X/MANO 文件与被操作物体轨迹；在同一时间戳上投影到两台摄像机，检查手指接触、道具位置、轮廓遮挡。高斯管线仅是后续可选比较对象。"
+    }
+  ],
+  "mechanism": "几何重建和运动跟踪把人体、手、物体及布料从混合像素中分离为同坐标的时序状态。捏持点和布料连续性约束可减少局部漂移，但指标来自作者对本数据的跟踪审计，不等同真实接触力或新视角纹理质量。",
+  "results": [
+    {
+      "claim": "布料 V2 的控制折叠误差下降",
+      "evidence": "作者数据卡报告 fast-fold BootsTAPNext 误差 11.70 → 8.43 mm（约降低 28%），边缘拉伸指标降 42%，四相机轮廓 IoU 中位数 0.748 → 0.775；12/15 段更新。没有可独立读取的完整审计表。",
+      "source": "https://huggingface.co/datasets/latticecx/Lattice_4D_Dataset"
+    },
+    {
+      "claim": "关节和同步信息提升了可测性",
+      "evidence": "12 月 15 日作者报告四机位联合重拟合，手部中位抖动降 52%，身体重投影误差 11.74 → 10.99 px；12 月 12 日作者公布同步/球跟踪。它们是此次布料更新的基线，不是独立复现。",
+      "source": "https://huggingface.co/datasets/latticecx/Lattice_4D_Dataset/blob/main/README.md?code=true"
+    }
+  ],
+  "limitations": [
+    "数据需登录填写申请并接受条款；标明 CC BY 4.0 且禁止试图识别人。人脸 RGB 脱敏，不适合身份或表情重建评价。",
+    "未下载 HDF5/NPZ 或审计文件；数据卡不是完整算法论文，具体优化函数、数据覆盖与误差定义未完整核验。",
+    "这是 RGB-D 硬同步四机位，不意味着四台普通手机能够达成同等精度；无高斯训练/推理模型权重或消费级 GPU 成片性能证据。",
+    "作者的人体和物体拟合不是接触力真值；同一数据用于重建和误差测量时应注意相关性。"
+  ],
+  "engineering_notes": [
+    "建议先借球样例 dataset_balls_p1_2，核对统一时间和坐标；将球轨迹锁定，用骨骼+固定物体、骨骼+接触 IK、可控高斯渲染作为逐级控制。比较同源时刻、独立道具终点、接触间隙和穿插；遮挡标记未知。",
+    "加入一帧错配与物体轨迹平移作为负对照，确认评估对错位敏感。布料活动不等价于穿着衣物的变形泛化。"
+  ],
+  "sources": [
+    {
+      "title": "官方数据卡、更新与数据结构",
+      "url": "https://huggingface.co/datasets/latticecx/Lattice_4D_Dataset"
+    },
+    {
+      "title": "官方 README（Cloth V2 版本 559b915）",
+      "url": "https://huggingface.co/datasets/latticecx/Lattice_4D_Dataset/blob/main/README.md?code=true"
+    }
+  ],
+  "read_scope": "已读原始数据卡、更新记录、公开 README 与文件 schema；引用审计指标但审计 JSON 未能访问。未下载受限数据、未运行重建或训练。"
+}
