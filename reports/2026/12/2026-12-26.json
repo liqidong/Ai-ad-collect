@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-26",
+  "title": "手物接触可测量，Codex 长工具调用可跟踪",
+  "edition_label": "2026年12月26日",
+  "summary": "本期关注 Lattice 4D 布料追踪更新及 Codex 0.180.0 原生 MCP 长任务能力，两者都把完成状态与实际验收区分开来。",
+  "notice": "均为公开原始来源；数据集作者指标与工程推断分开。未下载 gated 数据或运行测试。尚未确认新开源高斯人头、Gaussian-to-Mesh 或 RAG 进展，未凑数。",
+  "verified_at": "2026-12-26T00:03:05.301Z",
+  "items": [
+    {
+      "id": "lattice4d-cloth-v2",
+      "category": "采集 / 工具",
+      "title": "Lattice 4D 的布料运动更新：把手与道具接触变成可测量的约束",
+      "finding": "12 月 24 日升级衬衫动态网格：作者报告快速折叠误差降至 8.43 mm，轮廓 IoU 中位数升至 0.775。",
+      "relevance": "可用于人体、手与物体同步轨迹的接触和遮挡对照，而非人脸高斯训练。",
+      "action": "先选单段球样例 HDF5，做时间对齐、接触间隙与错配负对照。",
+      "caveat": "CC BY 4.0 gated、脸部脱敏；审计文件和实际数据未下载，非接触力真值。",
+      "recency_label": "12 月 24 日数据更新",
+      "source_date": "2026-12-24",
+      "sources": [
+        {
+          "title": "官方数据卡、更新与数据结构",
+          "url": "https://huggingface.co/datasets/latticecx/Lattice_4D_Dataset"
+        },
+        {
+          "title": "官方 README（Cloth V2 版本 559b915）",
+          "url": "https://huggingface.co/datasets/latticecx/Lattice_4D_Dataset/blob/main/README.md?code=true"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-26/lattice4d-cloth-v2.md"
+    },
+    {
+      "id": "codex-mcp-task-progress",
+      "category": "大模型前沿用法",
+      "title": "Codex CLI 0.180.0：MCP 长任务从一次调用变成状态跟踪",
+      "finding": "正式版通过 MCP Tasks 扩展接收任务 ID、轮询、回传输入及状态进度；轮询失败不重发原工具调用。",
+      "relevance": "长时间生成、数据处理或测试可建立独立状态显示，不重复派工。",
+      "action": "在假服务测试一次启动、多次轮询、取消、并行和最终结果，再接真实 Runner。",
+      "caveat": "服务要协商扩展；取消、进度和进程重启不是实际任务完成的保证。",
+      "recency_label": "12 月 23 日正式发布（新收录）",
+      "source_date": "2026-12-23",
+      "sources": [
+        {
+          "title": "Codex 0.180.0 发布",
+          "url": "https://github.com/openai/codex/releases/tag/rust-v0.180.0"
+        },
+        {
+          "title": "PR #68372 MCP Tasks",
+          "url": "https://github.com/openai/codex/pull/68372"
+        },
+        {
+          "title": "PR #68972 进度与 JSONL",
+          "url": "https://github.com/openai/codex/pull/68972"
+        },
+        {
+          "title": "0.180.0 固定版任务实现",
+          "url": "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/rmcp-client/src/tool_task.rs"
+        },
+        {
+          "title": "0.180.0 App Server 文档",
+          "url": "https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/app-server/README.md"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-26/codex-mcp-task-progress.md"
+    }
+  ]
+}
