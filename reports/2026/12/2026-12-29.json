@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-29",
+  "title": "多智能体审查：文件分配完成，不代表实际验收完成",
+  "edition_label": "12月29日 · 工程核查",
+  "summary": "OpenCodeReview v1.15.4 将 LLM 候选分组、本地唯一 owner、相关只读上下文和评论归属分开。公开 PR 中一次自动审查只覆盖7/12选中文件，显示必须把未审、预算耗尽和实际结果作为独立门槛。",
+  "notice": "只收录核实的实质新增，分别标注作者测试、公开自动审查回执和独立规则示意；未实测生产效果。未确认足够可靠的新数字人、Gaussian-to-Mesh、RAG、采集或 GPT/Claude 本体新能力，不凑数。",
+  "verified_at": "2026-12-28T23:58:25.903Z",
+  "items": [
+    {
+      "id": "open-code-review-group-ownership",
+      "category": "智能体 / 应用",
+      "title": "OpenCodeReview v1.15.4：把多 Agent 审查的文件归属与验收覆盖率分开",
+      "finding": "12月28日正式版改为本地唯一归属，关联文件只读、评论路径限定；其PR一次记录预算耗尽，仅审7/12。",
+      "relevance": "适合大型代码变更的多Agent复核，减少责任不清，防止把分配完成误当验收。",
+      "action": "把 owner、实际覆盖、失败/跳过原因与证据作为结构化回执；先验证临时仓库。",
+      "caveat": "词法关系非完整语义；作者测试非生产质量；原生与宿主订阅 delegate 模式能力边界不同；未独立运行 OCR。",
+      "recency_label": "12月28日正式发布",
+      "source_date": "2026-12-28",
+      "sources": [
+        {
+          "title": "v1.15.4 正式发布（12月28日）",
+          "url": "https://github.com/alibaba/open-code-review/releases/tag/v1.15.4"
+        },
+        {
+          "title": "PR #2468：变更、测试及自动审查回执",
+          "url": "https://github.com/alibaba/open-code-review/pull/2468"
+        },
+        {
+          "title": "旧版分组解析",
+          "url": "https://github.com/alibaba/open-code-review/blob/v1.15.3/internal/agent/grouping.go#L299-L357"
+        },
+        {
+          "title": "新版 owner 归属算法",
+          "url": "https://github.com/alibaba/open-code-review/blob/v1.15.4/internal/agent/grouping_resolve.go"
+        },
+        {
+          "title": "最终覆盖及预算验证",
+          "url": "https://github.com/alibaba/open-code-review/blob/v1.15.4/internal/agent/grouping_plan.go"
+        },
+        {
+          "title": "只读关联上下文",
+          "url": "https://github.com/alibaba/open-code-review/blob/v1.15.4/internal/agent/grouping_context.go"
+        },
+        {
+          "title": "评论归属校验",
+          "url": "https://github.com/alibaba/open-code-review/blob/v1.15.4/internal/reviewtask/tools.go"
+        },
+        {
+          "title": "回放和分组评测",
+          "url": "https://github.com/alibaba/open-code-review/blob/v1.15.4/internal/agent/grouping_replay_test.go"
+        },
+        {
+          "title": "官方使用方式及许可",
+          "url": "https://github.com/alibaba/open-code-review/blob/v1.15.4/README.md"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-29/open-code-review-group-ownership.md"
+    }
+  ]
+}
