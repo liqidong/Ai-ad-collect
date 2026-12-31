@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-31",
+  "title": "H3 的连续表演新路线：YiMu 四步生成，动作时序和实时部署仍有边界",
+  "edition_label": "12月31日 · 工程核查",
+  "summary": "YiMu v1 将 H3 拆为可逐块更新指令的音视频因果生成，17帧一块、4步去噪；作者长时一致性更强但动作时序定位不及普通H3。公开推理默认8 GPU且整段生成后解码，不能直接等同论文实时部署。",
+  "notice": "本期收录12月28日论文、29日四步推理发布。未确认足够可靠的 GPT/Claude 本体、RAG、采集、Gaussian-to-Mesh 新增，不重复历史基线。代码和作者结果已核对，权重文件清单、4090及真实流式性能未独立验证。",
+  "verified_at": "2026-12-31T00:01:53.140Z",
+  "items": [
+    {
+      "id": "yimu-v1",
+      "category": "数字人 / 几何",
+      "title": "YiMu v1：H3 连续音视频生成与逐块指令",
+      "finding": "固定身份图和音色参考，17帧块因果缓存、4步联合去噪；作者表3长时保持94.87对普通H3的86.39，动作时序定位46.17对60.49。",
+      "relevance": "适合研究长段角色表演的时间控制、跨块台词和状态保持；不等于可驱动三维资产或精准局部换脸。",
+      "action": "先借鉴逐块台词、停顿、动作的计划校验；有适合硬件后做5块短样例与普通H3对照。",
+      "caveat": "公开代码默认8 GPU，整段后解码；作者24fps/900ms为8路并行部署结果，非4090实测。权重文件未直接核实，模型许可独立。",
+      "recency_label": "12月29日公开四步推理",
+      "source_date": "2026-12-29",
+      "sources": [
+        {
+          "title": "论文提交记录，2026-12-28",
+          "url": "https://arxiv.org/abs/2612.45409"
+        },
+        {
+          "title": "方法、实验和部署（v1）",
+          "url": "https://arxiv.org/html/2612.45409v1"
+        },
+        {
+          "title": "12月29日四步推理发布及模型依赖",
+          "url": "https://github.com/YiMu-VidGen/YiMu/blob/414412d0d8314f3c87f396107c48129cd8a5b3fd/README.md"
+        },
+        {
+          "title": "公开推理入口：8 GPU 默认、CPU预检、整段解码",
+          "url": "https://github.com/YiMu-VidGen/YiMu/blob/414412d0d8314f3c87f396107c48129cd8a5b3fd/infer.py#L55-L164"
+        },
+        {
+          "title": "分块脚本检查和提示构造",
+          "url": "https://github.com/YiMu-VidGen/YiMu/blob/414412d0d8314f3c87f396107c48129cd8a5b3fd/generate_prompt.py#L52-L101"
+        },
+        {
+          "title": "YiMu v1 adapter 权重入口（文件清单未直接核实）",
+          "url": "https://huggingface.co/YiMu-VidGen/YiMu-v1"
+        },
+        {
+          "title": "MiniMax H3 权重及独立模型条款入口",
+          "url": "https://huggingface.co/MiniMaxAI/MiniMax-H3"
+        }
+      ],
+      "detail_url": "https://github.com/liqidong/Ai-ad-collect/blob/main/reports/2026/12/2026-12-31/yimu-v1.md"
+    }
+  ]
+}
